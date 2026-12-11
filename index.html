@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ozioma Udoette | HR &amp; Recruitment Support | Virtual Assistant</title>
+  <meta name="description" content="I help founders and growing teams find the right talent, keep people processes organised, and stay on top of day-to-day operations.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ozioma Udoette | HR & Recruitment Support | Virtual Assistant">
+  <meta property="og:description" content="HR and recruitment support for growing teams.">
+  <meta property="og:url" content="https://oziomaudoette.lovable.app/">
+  <meta property="og:image" content="https://oziomaudoette.lovable.app/__l5e/assets-v1/abcd801f-16de-4492-bee2-de4af39588c8/portrait.jpg">
+  <meta property="og:image:alt" content="Portrait of Ozioma Udoette, HR and recruitment support">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://oziomaudoette.lovable.app/__l5e/assets-v1/abcd801f-16de-4492-bee2-de4af39588c8/portrait.jpg">
+  <link rel="canonical" href="https://oziomaudoette.lovable.app/">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[{"@type":"Person","name":"Ozioma Udoette","url":"https://oziomaudoette.lovable.app/","jobTitle":"HR & Recruitment Support | Virtual Assistance | Administrative Operations","sameAs":["https://www.linkedin.com/in/oziomaudoette/"]},{"@type":"ProfessionalService","name":"Ozioma Udoette — HR & Recruitment Support","url":"https://oziomaudoette.lovable.app/","email":"oziomaudoette@gmail.com","sameAs":["https://www.linkedin.com/in/oziomaudoette/"]}]}
+  </script>
+
+  <!-- Apply the saved theme before first paint, so the page never flashes the wrong colours. -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ou-theme");
+        var light = saved ? saved === "light" : window.matchMedia("(prefers-color-scheme: light)").matches;
+        if (light) document.documentElement.classList.add("theme-light");
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Design tokens. Dark is the default; .theme-light switches them. -->
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0b0d12; --soft: #10141c; --foreground: #f3f6fb;
+      --card: #131923; --primary: #2dd4bf; --primary-foreground: #06211e;
+      --accent: #2dd4bf; --accent-foreground: #06211e; --muted: #151a23;
+      --muted-foreground: #a7b0bf; --navy: #0b0d12; --navy-foreground: #f3f6fb;
+      --border: #29313e;
+      --shadow-soft-v: 0 12px 40px -20px rgb(0 0 0 / 70%);
+      --shadow-lift-v: 0 24px 60px -22px rgb(45 212 191 / 24%);
+    }
+    :root.theme-light {
+      color-scheme: light;
+      --background: #f7fafb; --soft: #eef4f5; --foreground: #15212b;
+      --card: #ffffff; --primary: #0f766e; --primary-foreground: #ffffff;
+      --accent: #2dd4bf; --accent-foreground: #06211e; --muted: #edf2f4;
+      --muted-foreground: #52616c; --navy: #12212a; --navy-foreground: #f5fbfb;
+      --border: #d7e0e4;
+      --shadow-soft-v: 0 12px 40px -20px rgb(15 40 48 / 20%);
+      --shadow-lift-v: 0 24px 60px -22px rgb(15 118 110 / 20%);
+    }
+    #about {
+      background-color: #134e4a;
+      --primary: #5eead4;
+      --muted-foreground: #ccfbf1;
+      --border: rgb(204 251 241 / 28%);
+      --card: #164e48;
+    }
+    :root.theme-light #about {
+      background-color: #e6f5f1;
+      --primary: #0f766e;
+      --muted-foreground: #52616c;
+      --border: #d7e0e4;
+      --card: #ffffff;
+    }
+    .about-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "heading" "portrait" "body";
+      align-items: center;
+      row-gap: 1.5rem;
+      column-gap: 3rem;
+    }
+    .about-heading { grid-area: heading; }
+    .about-portrait { grid-area: portrait; }
+    .about-body { grid-area: body; min-width: 0; }
+    @media (min-width: 768px) {
+      .about-layout {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+        grid-template-areas: "heading portrait" "body portrait";
+      }
+    }
+    .mobile-drawer {
+      position: fixed;
+      inset: 0 0 0 auto;
+      width: min(22rem, 90vw);
+      max-width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-left: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      box-shadow: var(--shadow-lift-v);
+    }
+    .mobile-drawer::backdrop {
+      background: rgb(0 0 0 / 55%);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+    }
+    .mobile-drawer[open] { animation: drawer-enter 220ms ease-out both; }
+    @keyframes drawer-enter {
+      from { opacity: 0.85; transform: translateX(100%); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    body.mobile-menu-open { overflow: hidden; }
+    @media (prefers-reduced-motion: reduce) {
+      .mobile-drawer[open] { animation: none; }
+    }
+  </style>
+
+  <!-- Tailwind CSS (browser build, pinned version). The theme maps Tailwind colour names to the tokens above. -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11/dist/index.global.js"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+      --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+      --color-background: var(--background);
+      --color-foreground: var(--foreground);
+      --color-card: var(--card);
+      --color-primary: var(--primary);
+      --color-primary-foreground: var(--primary-foreground);
+      --color-accent: var(--accent);
+      --color-accent-foreground: var(--accent-foreground);
+      --color-muted: var(--muted);
+      --color-muted-foreground: var(--muted-foreground);
+      --color-soft: var(--soft);
+      --color-border: var(--border);
+      --color-navy: var(--navy);
+      --color-navy-foreground: var(--navy-foreground);
+      --shadow-soft: var(--shadow-soft-v);
+      --shadow-lift: var(--shadow-lift-v);
+    }
+
+    @utility glass {
+      background-color: color-mix(in oklab, var(--card) 82%, transparent);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    @utility eyebrow {
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    @utility btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 2.75rem;
+      padding: 0.7rem 1.4rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      line-height: 1.2;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    @utility btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+    }
+    @utility btn-outline {
+      border: 1.5px solid var(--border);
+      color: var(--foreground);
+      background-color: transparent;
+    }
+
+    @layer base {
+      html { scroll-behavior: smooth; scroll-padding-top: 7rem; overflow-x: clip; }
+      body { background-color: var(--background); color: var(--foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+      h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: 0; }
+      :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 6px; }
+      ::selection { background: rgb(45 212 191 / 32%); }
+    }
+  </style>
+
+  <!-- Motion: reveals, floating icons, marquee and tilt. Tailwind has no keyframes for these, so they live here. -->
+  <style>
+    .portrait-blend { -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%); mask-image: linear-gradient(to bottom, #000 82%, transparent 100%); }
+    [data-reveal] { opacity: 0; transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--d, 0ms); }
+    [data-reveal="left"] { transform: translateX(-48px); }
+    [data-reveal="right"] { transform: translateX(48px); }
+    [data-reveal="up"] { transform: translateY(28px); }
+    [data-reveal="zoom"] { transform: scale(0.94); }
+    [data-reveal].is-in { opacity: 1; transform: none; }
+    @media (max-width: 767px) {
+      [data-reveal="left"], [data-reveal="right"] { transform: translateY(28px); }
+    }
+
+    .float { animation: float var(--dur, 8s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+    @keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-14px) rotate(4deg); } }
+
+    .marquee-track { animation: marquee 36s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    .tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.25s ease; }
+    .line-x { transform: scaleX(var(--p, 0)); transform-origin: left center; }
+    .line-y { transform: scaleY(var(--p, 0)); transform-origin: top center; }
+    .magnetic { transition: transform 0.25s ease; }
+    .t-enter-next { animation: t-next 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    .t-enter-prev { animation: t-prev 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes t-next { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: none; } }
+    @keyframes t-prev { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .float, .marquee-track { animation: none !important; }
+      .tilt, .magnetic, .line-x, .line-y { transform: none !important; transition: none !important; }
+      .t-enter-next, .t-enter-prev { animation: none !important; }
+      .line-x, .line-y { --p: 1; }
+    }
+  </style>
+  <style>
+    :root { --hero-bg: #0b0d12; --hero-fg: #f3f6fb; --chip-bg: #f3f6fb; --chip-fg: #0b0d12; }
+    :root.theme-light { --hero-bg: #e9f8f5; --hero-fg: #15212b; --chip-bg: #0f766e; --chip-fg: #ffffff; }
+    .hero { background-color: var(--hero-bg); color: var(--hero-fg); --color-navy: var(--hero-bg); --color-navy-foreground: var(--hero-fg); }
+    .tool-chip { background-color: var(--chip-bg); color: var(--chip-fg); white-space: nowrap; }
+    .fade-x { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    #site-header.is-scrolled { box-shadow: var(--shadow-soft); }
+    /* Buttons: lift on hover, inverted colours for primary, fill for outline */
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); filter: brightness(1.06); }
+    .btn:active { transform: translateY(0) scale(0.98); }
+    .btn-primary:hover { background-color: var(--foreground); color: var(--background); }
+    .btn-outline:hover { background-color: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+    [role="tab"]:hover { background-color: var(--soft); }
+    [role="tab"][aria-selected="true"] { background-color: var(--primary); color: var(--primary-foreground); border-color: var(--primary); box-shadow: var(--shadow-lift); }
+    [data-filter]:hover { border-color: var(--primary); }
+    /* Pointer cursor on every interactive element */
+    a[href], button, [role="tab"], summary, label[for], [data-filter], [data-work], [data-tab], select { cursor: pointer; }
+    button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
+    .magnetic { will-change: transform; }
+  </style>
+</head>
+
+<body class="bg-background text-foreground">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">Skip to content</a>
+
+  <!-- Header -->
+  <header id="site-header" class="fixed inset-x-0 top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-xl">
+    <div class="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+      <a href="#home" class="flex items-center gap-3 font-display text-lg font-bold">
+        <img src="favicon.png" alt="" aria-hidden="true" class="h-9 w-9 rounded-full">
+        <span class="hidden sm:inline">Ozioma Udoette</span>
+      </a>
+      <nav aria-label="Main" class="hidden lg:block">
+        <ul id="nav-links" class="flex items-center gap-1"></ul>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="https://calendly.com/oziomaudoette/15min" target="_blank" rel="noopener noreferrer" data-track="click_book_call" class="btn btn-primary magnetic min-h-11 px-5 text-sm">Book a call</a>
+        <button id="theme-toggle" type="button" class="grid size-11 shrink-0 place-items-center rounded-full border border-border bg-background text-foreground transition-colors hover:border-primary hover:text-primary" aria-label="Switch theme" aria-pressed="false">
+          <i data-lucide="sun" class="size-4" aria-hidden="true"></i>
+        </button>
+        <button id="menu-toggle" type="button" class="grid size-11 place-items-center rounded-full text-foreground hover:bg-soft lg:hidden" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <i data-lucide="menu" class="size-5" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <dialog id="mobile-nav" aria-labelledby="mobile-nav-title" class="mobile-drawer">
+    <div class="flex h-full flex-col overflow-y-auto p-6">
+      <div class="flex items-center justify-between border-b border-border pb-5">
+        <h2 id="mobile-nav-title" class="font-display text-xl font-bold">Menu</h2>
+        <button id="mobile-nav-close" type="button" aria-label="Close menu" class="grid size-11 place-items-center rounded-full border border-border hover:bg-soft">
+          <i data-lucide="x" class="size-5" aria-hidden="true"></i>
+        </button>
+      </div>
+      <nav aria-label="Mobile" class="mt-6">
+        <ul id="mobile-links" class="flex flex-col gap-1"></ul>
+      </nav>
+      <a href="https://calendly.com/oziomaudoette/15min" target="_blank" rel="noopener noreferrer" data-track="click_book_call" class="btn btn-primary mt-auto w-full">Book a call</a>
+    </div>
+  </dialog>
+
+  <main id="main" class="pt-20">
+
+    <!-- Hero -->
+    <section id="home" class="hero relative isolate overflow-hidden px-5 pb-20 pt-14 text-navy-foreground sm:px-8 md:pt-24">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+        <span class="float absolute left-[7%] top-[15%] text-primary/25" style="--delay:0s;--dur:8s"><i data-lucide="users" class="size-7"></i></span>
+        <span class="float absolute left-[47%] top-[10%] text-primary/25" style="--delay:1.4s;--dur:9s"><i data-lucide="calendar-days" class="size-6"></i></span>
+        <span class="float absolute bottom-[23%] left-[5%] text-primary/25" style="--delay:2.8s;--dur:7.5s"><i data-lucide="network" class="size-8"></i></span>
+        <span class="float absolute right-[8%] top-[16%] text-primary/25" style="--delay:0.7s;--dur:8.5s"><i data-lucide="file-check-2" class="size-7"></i></span>
+        <span class="float absolute bottom-[20%] right-[4%] text-primary/25" style="--delay:2.1s;--dur:9.5s"><i data-lucide="briefcase" class="size-6"></i></span>
+        <div class="absolute -right-24 top-1/3 size-[28rem] rounded-full bg-primary/10 blur-3xl"></div>
+      </div>
+
+      <div class="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[1.2fr_0.8fr]">
+        <div class="min-w-0">
+          <p data-reveal="left" class="eyebrow text-sm">OZIOMA UDOETTE <span aria-hidden="true">/</span> HR &amp; Recruitment Support</p>
+          <h1 data-reveal="left" style="--d:100ms" class="mt-5 max-w-2xl text-4xl font-bold leading-tight sm:text-5xl md:text-6xl">Stop losing candidates. Start closing roles.</h1>
+          <p data-reveal="left" style="--d:200ms" class="mt-6 max-w-xl text-lg leading-relaxed text-navy-foreground/80">Recruitment, HR admin, and virtual-assistant support to help growing teams stay organised and keep work moving.</p>
+          <div data-reveal="up" style="--d:300ms" class="mt-8 grid gap-3 sm:flex sm:flex-wrap sm:items-center">
+            <a href="https://calendly.com/oziomaudoette/15min" target="_blank" rel="noopener noreferrer" data-track="click_book_call" class="btn btn-primary magnetic px-6 py-3"><i data-lucide="calendar-check" class="size-5"></i>Book a call</a>
+            <a href="#more-work" data-track="click_cta" data-label="see_my_work" class="btn btn-outline border-navy-foreground/40 text-navy-foreground">See my work <i data-lucide="arrow-down" class="size-4"></i></a>
+          </div>
+          <a data-reveal="up" style="--d:400ms" href="https://wa.me/2348168690722?text=Hello%20Ozioma%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20support%20for%20my%20business." target="_blank" rel="noopener noreferrer" data-track="click_whatsapp" data-label="hero" class="mt-5 inline-flex min-h-11 items-center gap-2 text-primary underline underline-offset-4"><svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Chat on WhatsApp</a>
+        </div>
+
+        <figure data-reveal="right" style="--d:150ms" class="relative mx-auto w-full max-w-sm">
+          <img data-img="portrait.jpg" alt="Portrait of Ozioma Udoette" width="720" height="900" fetchpriority="high" class="portrait-blend relative aspect-[4/5] w-full rounded-[1.7rem] object-contain object-top shadow-xl">
+          <!-- Optional 3D slot: place a lazy-loaded Spline or Three.js scene here, beside the portrait. -->
+        </figure>
+      </div>
+      <p class="relative mx-auto mt-14 max-w-6xl text-sm leading-relaxed text-navy-foreground/75">Open to remote work · Replies within 24 hours · Mon–Fri, 9am–5pm WAT</p>
+    </section>
+
+    <!-- Trust strip: sits directly under the hero and loops key figures from right to left. -->
+    <div id="trust-strip" role="region" aria-label="Key figures" class="relative z-10 border-y border-white/20 bg-teal-700">
+      <div class="marquee overflow-hidden">
+        <div id="trust-track" class="marquee-track flex w-max items-center py-4" style="-webkit-mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent);mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent)"></div>
+      </div>
+    </div>
+
+    <!-- Problems -->
+    <section id="problems" class="px-5 py-20 sm:px-8 md:py-28">
+      <div class="mx-auto max-w-6xl">
+        <header class="max-w-2xl">
+          <p class="eyebrow" data-reveal="up">Sound familiar?</p>
+          <h2 data-reveal="up" class="mt-3 text-3xl font-bold sm:text-4xl">Hiring and admin are eating your week?</h2>
+        </header>
+        <div id="problem-grid" class="mt-12 grid gap-5 md:grid-cols-3"></div>
+        <p data-reveal="up" class="mt-10 text-center font-semibold text-primary" id="problem-closing"></p>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="bg-soft px-5 py-20 sm:px-8 md:py-28">
+      <div class="mx-auto max-w-6xl">
+        <header class="max-w-2xl">
+          <p class="eyebrow" data-reveal="up">Services</p>
+          <h2 data-reveal="up" class="mt-3 text-3xl font-bold sm:text-4xl">Support that takes work off your plate</h2>
+          <p data-reveal="up" id="services-intro" class="mt-4 leading-relaxed text-muted-foreground"></p>
+        </header>
+        <div id="service-grid" class="mt-12 grid gap-5 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- How I work -->
+    <section id="process" class="px-5 py-20 sm:px-8 md:py-28">
+      <div class="mx-auto max-w-6xl">
+        <header class="max-w-2xl">
+          <p class="eyebrow" data-reveal="up">A simple process</p>
+          <h2 data-reveal="up" class="mt-3 text-3xl font-bold sm:text-4xl">How I Work</h2>
+          <p data-reveal="up" class="mt-4 text-muted-foreground">Weekly progress updates, or as often as you prefer.</p>
+        </header>
+        <ol id="process-list" class="relative mt-14 grid gap-8 md:grid-cols-4"></ol>
+      </div>
+    </section>
+
+    <!-- Case studies -->
+    <section id="work" class="bg-soft px-5 py-20 sm:px-8 md:py-28">
+      <div class="mx-auto max-w-6xl">
+        <header class="max-w-2xl">
+          <p class="eyebrow" data-reveal="up">Case studies</p>
+          <h2 data-reveal="up" class="mt-3 text-3xl font-bold sm:text-4xl">Selected Case Studies</h2>
+          <p data-reveal="up" class="mt-4 text-muted-foreground">Confidential details are excluded or anonymised.</p>
+        </header>
+        <div id="case-grid" class="mt-12 grid gap-5 md:grid-cols-2"></div>
+        <div class="mt-10 text-center"><a href="#more-work" data-track="click_cta" data-label="view_all_work_samples" class="btn btn-outline">View all work samples <i data-lucide="arrow-right" class="size-4"></i></a></div>
+      </div>
+    </section>
+
+    <!-- Work samples -->
+    <section id="more-work" class="px-5 py-20 sm:px-8 md:py-28">
+      <div class="mx-auto max-w-6xl">
+        <header class="mx-auto max-w-2xl text-center">
+          <p class="eyebrow" data-reveal="up">Work samples</p>
+          <h2 data-reveal="up" class="mt-3 text-3xl font-bold sm:text-4xl">More work samples</h2>
+          <p data-reveal="up" class="mt-4 text-muted-foreground">Selected samples. Confidential details are anonymised.</p>
+        </header>
+        <div id="filters" role="group" aria-label="Filter work samples" class="mt-10 flex flex-wrap justify-center gap-2"></div>
+        <p id="work-status" role="status" class="mb-8 mt-6 text-center text-sm text-muted-foreground"></p>
+        <!-- Mobile: swipe sideways with snap points. Desktop: a grid. -->
+        <ul id="work-grid" class="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:p-0 lg:grid-cols-3"></ul>
+        <div class="mt-8 text-center"><button id="load-more" type="button" class="btn btn-outline hidden">Load more work samples</button></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="px-5 py-20 sm:px-8 md:py-28">
+      <div class="about-layout mx-auto max-w-6xl">
+        <header class="about-heading" data-reveal="left" style="--d:100ms">
+          <p class="eyebrow">A little about me</p>
+          <h2 class="mt-3 text-3xl font-bold sm:text-4xl">Hi, I'm Ozioma</h2>
+        </header>
+        <img data-reveal="right" data-img="portrait.jpg" alt="Portrait of Ozioma Udoette" width="720" height="900" loading="lazy" class="about-portrait portrait-blend mx-auto aspect-[4/5] w-full max-w-sm rounded-[1.7rem] object-contain object-top shadow-xl">
+        <div class="about-body" data-reveal="left" style="--d:200ms">
+          <div class="mt-6 space-y-4 leading-relaxed text-muted-foreground">
+            <p>I'm Ozioma Udoette, an HR and recruitment professional and Virtual Assistant with over three years of experience supporting recruitment, HR administration and business operations. I work with founders, growing businesses and recruitment teams that need dependable support without building a full in-house team.</p>
+            <p>I bring structure to busy workflows: sourcing and screening candidates, coordinating interviews, supporting onboarding and keeping records organised. Whether your challenge is a crowded hiring inbox, scattered employee information or overdue follow-ups, I help put a clear process in place so nothing slips through the cracks.</p>
+            <p>With a background in Linguistics and Communication Studies and postgraduate studies in Public Relations and Marketing Communications, clear communication is central to how I work. I keep candidates and colleagues informed, handle sensitive information carefully and follow through on the details you hand over.</p>
+          </div>
+          <blockquote class="mt-7 border-l-2 border-primary pl-5 font-display text-lg font-semibold">“Understand the need. Organise the process. Communicate clearly. Follow through.”</blockquote>
+          <div class="mt-7 grid grid-cols-3 gap-3">
+            <div class="glass rounded-2xl p-4"><p class="font-display text-xl font-bold text-primary"><span data-count="1000" data-suffix="+">1,000+</span></p><p class="mt-1 text-xs leading-snug text-muted-foreground">Candidates screened</p></div>
+            <div class="glass rounded-2xl p-4"><p class="font-display text-xl font-bold text-primary"><span data-count="200" data-suffix="+">200+</span></p><p class="mt-1 text-xs leading-snug text-muted-foreground">Roles closed</p></div>
+            <div class="glass rounded-2xl p-4"><p class="font-display text-xl font-bold text-primary"><span data-count="3" data-suffix="+">3+</span></p><p class="mt-1 text-xs leading-snug text-muted-foreground">Years in HR</p></div>
+          </div>
+          <p class="mt-5 text-sm text-muted-foreground">Sharing HR and career insights with a 2,300+ LinkedIn community.</p>
+          <div class="mt-5 flex flex-wrap items-center gap-3">
+            <a href="https://drive.google.com/uc?export=download&id=1qOOMomndwxpn3EeqVufs0qlLClRaeZy1" target="_blank" rel="noopener noreferrer" data-track="download_cv" class="btn btn-primary">Download my CV</a>
+            <a href="https://www.linkedin.com/in/oziomaudoette/" target="_blank" rel="noopener noreferrer" data-track="click_linkedin" class="btn btn-outline"><svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>Connect on LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="px-5 py-20 sm:px-8 md:py-28">
+      <div class="mx-auto max-w-4xl">
+        <header class="text-center">
+          <p class="eyebrow" data-reveal="up">Credentials</p>
+          <h2 data-reveal="up" class="mt-3 text-3xl font-bold sm:text-4xl">Experience &amp; Education</h2>
+        </header>
+        <div role="tablist" aria-label="Experience categories" class="mx-auto mt-10 flex flex-wrap justify-center gap-2">
+          <button role="tab" type="button" data-tab="work" aria-selected="true" class="btn min-h-11 rounded-full px-4 py-2 text-sm">Work</button>
+          <button role="tab" type="button" data-tab="education" aria-selected="false" class="btn min-h-11 rounded-full px-4 py-2 text-sm">Education</button>
+          <button role="tab" type="button" data-tab="training" aria-selected="false" class="btn min-h-11 rounded-full px-4 py-2 text-sm">Training</button>
+        </div>
+        <div id="panel-work" role="tabpanel" data-panel="work" class="mt-8 grid gap-5 md:grid-cols-2"></div>
+        <div id="panel-education" role="tabpanel" data-panel="education" class="mt-8 hidden grid gap-5 sm:grid-cols-2"></div>
+        <div id="panel-training" role="tabpanel" data-panel="training" class="mt-8 hidden grid gap-4 sm:grid-cols-2"></div>
+      </div>
+    </section>
+
+    <!-- Certificates -->
+    <section id="certificates" class="bg-soft px-5 py-20 sm:px-8 md:py-28">
+      <div class="mx-auto max-w-6xl">
+        <header><p class="eyebrow" data-reveal="up">Certificates</p><h2 data-reveal="up" class="mt-3 text-3xl font-bold sm:text-4xl">Certificates &amp; Training</h2></header>
+        <!-- Mobile: swipe sideways with snap points. Tablet and up: a grid. -->
+        <div id="cert-grid" class="mt-12 -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:p-0"></div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="px-5 py-20 sm:px-8 md:py-28">
+      <div class="mx-auto max-w-6xl">
+        <header class="max-w-2xl">
+          <p class="eyebrow" data-reveal="up">Recommendations &amp; Testimonials</p>
+          <h2 data-reveal="up" class="mt-3 text-3xl font-bold sm:text-4xl">What People Say</h2>
+        </header>
+        <div id="testimonial-box" class="relative mx-auto mt-12 max-w-3xl touch-pan-y select-none" aria-roledescription="carousel" aria-label="Testimonials"></div>
+        <div class="mt-5 flex items-center justify-center gap-3">
+          <button id="t-prev" type="button" aria-label="Previous recommendation" class="grid size-11 place-items-center rounded-full border border-border hover:border-primary hover:text-primary"><i data-lucide="chevron-left" class="size-5"></i></button>
+          <span id="t-count" class="text-sm tabular-nums text-muted-foreground" aria-live="polite"></span>
+          <button id="t-next" type="button" aria-label="Next recommendation" class="grid size-11 place-items-center rounded-full border border-border hover:border-primary hover:text-primary"><i data-lucide="chevron-right" class="size-5"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools -->
+    <section id="skills" class="bg-soft px-5 py-16 sm:px-8">
+      <div class="mx-auto max-w-6xl">
+        <h2 class="mb-6 text-center text-2xl font-bold">Tools I work with</h2>
+        <div class="marquee fade-x overflow-hidden"><ul id="tools" class="marquee-track flex w-max items-center gap-3 py-2"></ul></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="bg-soft px-5 py-20 sm:px-8 md:py-28">
+      <div class="mx-auto max-w-3xl">
+        <header class="text-center"><p class="eyebrow" data-reveal="up">FAQ</p><h2 data-reveal="up" class="mt-3 text-3xl font-bold sm:text-4xl">Questions</h2></header>
+        <div id="faq-list" data-reveal="up" class="glass mt-12 divide-y divide-border rounded-3xl px-6 shadow-soft"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="relative isolate overflow-hidden bg-navy px-5 py-20 text-navy-foreground sm:px-8 md:py-28">
+      <div aria-hidden="true" class="pointer-events-none absolute left-1/2 top-0 -z-10 h-72 w-[min(90vw,44rem)] -translate-x-1/2 rounded-full bg-accent/20 blur-3xl"></div>
+      <div class="mx-auto max-w-6xl text-center">
+        <p class="eyebrow" data-reveal="up">Contact</p>
+        <h2 data-reveal="up" class="mt-3 text-3xl font-bold sm:text-5xl">Let's make work easier.</h2>
+        <p data-reveal="up" class="mx-auto mt-4 max-w-xl text-navy-foreground/80">Tell me the task you need help with.</p>
+        <div data-reveal="up" class="mt-8 grid gap-3 sm:flex sm:justify-center">
+          <a href="https://calendly.com/oziomaudoette/15min" target="_blank" rel="noopener noreferrer" data-track="click_book_call" class="btn bg-accent px-6 py-3 text-accent-foreground"><i data-lucide="calendar-check" class="size-5"></i>Book a 15-minute intro call</a>
+          <a href="https://drive.google.com/uc?export=download&id=1qOOMomndwxpn3EeqVufs0qlLClRaeZy1" target="_blank" rel="noopener noreferrer" data-track="download_cv" class="btn border border-navy-foreground/40 text-navy-foreground">Download CV</a>
+        </div>
+        <p class="mt-8 text-sm text-navy-foreground/80">Mon–Fri, 9am–5pm WAT, with flexibility to overlap with Asia and US time zones · Replies within 24 hours (Monday to Friday)</p>
+        <div class="mx-auto mt-10 grid max-w-4xl gap-4 md:grid-cols-3">
+          <a href="mailto:oziomaudoette@gmail.com?subject=Enquiry%20from%20your%20portfolio" data-track="click_email" class="btn min-h-16 bg-accent px-6 py-4 text-lg text-accent-foreground"><i data-lucide="mail" class="size-5"></i>Send Me an Email</a>
+          <a href="https://wa.me/2348168690722?text=Hello%20Ozioma%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20support%20for%20my%20business." target="_blank" rel="noopener noreferrer" data-track="click_whatsapp" class="btn min-h-16 bg-navy-foreground px-6 py-4 text-lg text-navy"><svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Chat With Me on WhatsApp</a>
+          <a href="https://www.linkedin.com/in/oziomaudoette/" target="_blank" rel="noopener noreferrer" data-track="click_linkedin" class="btn min-h-16 border-2 border-accent px-6 py-4 text-lg text-navy-foreground hover:bg-accent hover:text-accent-foreground"><svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>Connect on LinkedIn</a>
+        </div>
+        <dl class="mx-auto mt-12 grid max-w-4xl gap-6 text-left text-navy-foreground/85 sm:grid-cols-2">
+          <div class="flex gap-3"><i data-lucide="mail" class="mt-0.5 size-5 shrink-0 text-accent"></i><div><dt class="text-sm text-navy-foreground/60">Email</dt><dd class="break-all">oziomaudoette@gmail.com</dd></div></div>
+          <div class="flex gap-3"><svg class="mt-0.5 size-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><div><dt class="text-sm text-navy-foreground/60">LinkedIn</dt><dd class="break-all">linkedin.com/in/oziomaudoette</dd></div></div>
+          <div class="flex gap-3"><svg class="mt-0.5 size-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><div><dt class="text-sm text-navy-foreground/60">WhatsApp</dt><dd>+234 816 869 0722</dd></div></div>
+          <div class="flex gap-3"><i data-lucide="map-pin" class="mt-0.5 size-5 shrink-0 text-accent"></i><div><dt class="text-sm text-navy-foreground/60">Location</dt><dd>Nigeria | Open to remote opportunities</dd></div></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="border-t border-navy-foreground/10 bg-navy px-5 py-14 text-navy-foreground sm:px-8">
+    <div class="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div>
+        <p class="font-display text-2xl font-bold">Ozioma Udoette</p>
+        <p class="mt-2 text-sm text-accent">HR &amp; Recruitment Support | Virtual Assistance | Administrative Operations</p>
+        <p class="mt-4 max-w-sm text-navy-foreground/75">Dependable HR, recruitment and admin support.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="mb-3 font-semibold">Sections</p>
+        <ul id="footer-links" class="grid grid-cols-2 gap-2 text-sm text-navy-foreground/75"></ul>
+      </nav>
+      <div>
+        <p class="mb-3 font-semibold">Contact</p>
+        <ul class="space-y-2 text-sm text-navy-foreground/75">
+          <li><a href="mailto:oziomaudoette@gmail.com?subject=Enquiry%20from%20your%20portfolio" data-track="click_email" class="hover:text-accent">Email</a></li>
+          <li><a href="https://wa.me/2348168690722" target="_blank" rel="noopener noreferrer" data-track="click_whatsapp" class="hover:text-accent">WhatsApp</a></li>
+          <li><a href="https://www.linkedin.com/in/oziomaudoette/" target="_blank" rel="noopener noreferrer" data-track="click_linkedin" class="hover:text-accent">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mx-auto mt-12 flex max-w-6xl flex-col items-center justify-between gap-4 border-t border-navy-foreground/10 pt-6 sm:flex-row">
+      <p class="text-sm text-navy-foreground/60">© 2026 Ozioma Udoette. All rights reserved.</p>
+      <p class="text-sm text-navy-foreground/60">Built by <a href="https://prexivel.dev" target="_blank" rel="noopener noreferrer" class="font-semibold text-navy-foreground underline-offset-4 hover:text-accent hover:underline">Prexivel Technologies</a></p>
+      <button id="back-to-top" type="button" class="inline-flex items-center gap-2 rounded-full border border-navy-foreground/20 px-4 py-2 text-sm font-semibold hover:border-accent hover:text-accent"><i data-lucide="arrow-up" class="size-4"></i>Back to top</button>
+    </div>
+  </footer>
+
+  <a id="wa-fab" href="https://wa.me/2348168690722" target="_blank" rel="noopener noreferrer" data-track="click_whatsapp" data-label="floating" aria-label="Chat with Ozioma on WhatsApp" class="fixed bottom-4 right-4 z-30 grid size-12 place-items-center rounded-full bg-primary text-primary-foreground shadow-lift transition-all duration-200 md:hidden">
+    <svg class="size-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+
+  <!-- Cookie notice. Analytics only loads after the visitor accepts. -->
+  <div id="cookie-banner" role="region" aria-label="Cookie notice" class="fixed inset-x-0 bottom-0 z-50 hidden rounded-t-2xl border border-border bg-background p-4 shadow-soft sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-sm sm:rounded-2xl">
+    <p class="text-sm leading-snug">I use Google Analytics, only with your permission, to see which pages are viewed. Nothing runs unless you accept.</p>
+    <div class="mt-3 flex gap-2">
+      <button id="cookie-accept" type="button" class="btn btn-primary flex-1 px-4 py-1.5 text-sm sm:flex-none">Accept</button>
+      <button id="cookie-decline" type="button" class="btn btn-outline flex-1 px-4 py-1.5 text-sm sm:flex-none">Decline</button>
+    </div>
+  </div>
+
+  <!-- Viewer dialog for work samples and certificates -->
+  <dialog id="viewer" aria-labelledby="viewer-title" class="m-auto max-h-[92vh] w-[calc(100vw-2rem)] max-w-4xl overflow-y-auto rounded-2xl border border-border bg-background p-0 text-foreground shadow-lift backdrop:bg-black/70">
+    <div class="p-5 sm:p-7">
+      <div class="flex justify-end"><button id="viewer-close" type="button" aria-label="Close" class="grid size-10 place-items-center rounded-full hover:bg-soft"><i data-lucide="x" class="size-5"></i></button></div>
+      <div class="overflow-hidden rounded-xl bg-soft"><img id="viewer-img" alt="" class="mx-auto max-h-[55vh] w-auto max-w-full object-contain"></div>
+      <div class="mt-4 space-y-2" aria-live="polite">
+        <div class="flex items-start justify-between gap-4 text-sm text-primary"><span id="viewer-category"></span><span id="viewer-pos" class="shrink-0 tabular-nums"></span></div>
+        <h3 id="viewer-title" class="font-display text-xl font-bold leading-snug sm:text-2xl"></h3>
+        <p id="viewer-desc" class="text-base text-muted-foreground"></p>
+      </div>
+      <div id="viewer-nav" class="mt-5 flex justify-between gap-3">
+        <button id="viewer-prev" type="button" class="btn btn-outline"><i data-lucide="chevron-left" class="size-4"></i>Previous sample</button>
+        <button id="viewer-next" type="button" class="btn btn-outline">Next sample<i data-lucide="chevron-right" class="size-4"></i></button>
+      </div>
+      <!-- AI explanation (work samples only). Hidden unless aiEndpoint is configured. -->
+      <section id="explain" class="mt-6 hidden border-t border-border pt-5" aria-labelledby="explain-h">
+        <h3 id="explain-h" class="flex items-center gap-2 font-semibold text-primary"><i data-lucide="sparkles" class="size-4"></i>Ask about this sample</h3>
+        <form id="explain-form" class="mt-4 space-y-3">
+          <label for="explain-q" class="block text-sm font-medium">What would you like to know?</label>
+          <textarea id="explain-q" required maxlength="1500" placeholder="What does this sample show about recruitment coordination?" class="min-h-24 w-full resize-y rounded-xl border border-border bg-background p-3 text-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span id="explain-count" class="text-xs text-muted-foreground">0 / 1500</span>
+            <div class="flex gap-2">
+              <button id="explain-stop" type="button" class="btn btn-outline hidden"><i data-lucide="square" class="size-4"></i>Stop</button>
+              <button id="explain-submit" type="submit" class="btn btn-primary"><i data-lucide="send" class="size-4"></i>Get explanation</button>
+            </div>
+          </div>
+        </form>
+        <p id="explain-status" role="status" class="mt-4 hidden text-sm text-muted-foreground">Preparing explanation…</p>
+        <div id="explain-answer" class="mt-5 hidden">
+          <h4 class="mb-2 text-xs font-bold uppercase tracking-wider text-primary">AI explanation</h4>
+          <p id="explain-text" class="whitespace-pre-wrap break-words text-sm leading-relaxed"></p>
+        </div>
+        <p id="explain-error" role="alert" class="mt-4 hidden text-sm"></p>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- Case study dialog -->
+  <dialog id="case-dialog" aria-labelledby="case-title" class="m-auto max-h-[90vh] w-[calc(100vw-2rem)] max-w-3xl overflow-y-auto rounded-2xl border border-border bg-background p-0 text-foreground shadow-lift backdrop:bg-black/70">
+    <div class="p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4">
+        <h3 id="case-title" class="font-display text-2xl font-bold"></h3>
+        <button id="case-close" type="button" aria-label="Close" class="grid size-10 shrink-0 place-items-center rounded-full hover:bg-soft"><i data-lucide="x" class="size-5"></i></button>
+      </div>
+      <p class="mt-2 text-sm text-muted-foreground">Confidential details are excluded or anonymised.</p>
+      <div id="case-body" class="mt-6 space-y-6"></div>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
