@@ -40,7 +40,7 @@ const CONTENT = {
     siteOrigin: "https://oziomaudoette.lovable.app",
     // Your Supabase Edge Function URL (see supabase/functions/work-explanation). Leave empty to hide the AI explanation form.
     aiEndpoint: "",
-    ga4MeasurementId: "G-WNHTRNTFJD", // Leave empty to disable analytics.
+    ga4MeasurementId: "", // Google Analytics is off. Add your G-... ID here to turn it on again.
   },
   links: {
     booking: "https://calendly.com/oziomaudoette/15min",
